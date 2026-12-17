@@ -3,184 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Insight India Meditation | Coming Soon</title>
+  <title>InsightIndia — The Lotus of the Dhamma | Coming Soon</title>
   <link rel="canonical" href="https://reddyprasadkv-sunsolv.github.io/insightindiameditation/">
-  <meta name="description" content="Insight India Meditation is coming soon. While we prepare, take one slow breath with us.">
-  <meta name="theme-color" content="#1c2a28">
+  <meta name="description" content="Coming soon: InsightIndia, a centre for insight meditation rooted in India. Retreats, study, meditation, community, daily life practice and dāna.">
+  <meta name="theme-color" content="#e6f0e8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23dcf1ee'/%3E%3Cpath d='M16 6c4 4 5 9 0 17C11 15 12 10 16 6zM5 13c6 0 10 3 11 10-7 0-10-3-11-10zM27 13c-6 0-10 3-11 10 7 0 10-3 11-10z' fill='%232f6f6a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;1,300&display=swap">
   <style>
-    :root { --mint: #c4d6c8; --sky: #c5d6de; --night: #1c2a28; }
-    * { box-sizing: border-box; margin: 0; }
-    body {
-      min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
-      justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 4svh, 2.75rem) 1.25rem 1.25rem;
-      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-      color: #eef0ea; text-align: center; background: var(--night); isolation: isolate;
-      text-shadow: 0 1px 14px rgba(4, 20, 16, .85);
+    :root { --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; --sans: "Source Sans 3", system-ui, sans-serif;
+            --ink: #3a453f; --bark: #4d2f22; --moss: #3f5d4c; --ochre: #86672c; --paper: #f7f4ea; --water: #e3ede3; --sky: #dcebf1; --deep: #24393a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { color: var(--ink); background: var(--paper); font: 400 1.0938rem/1.85 var(--sans); overflow-x: hidden; }
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.8%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%20.3%200%200%200%200%20.25%200%200%200%200%20.15%200%200%200%20.5%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20filter%3D%22url%28%23n%29%22/%3E%3C/svg%3E"); opacity: .22; mix-blend-mode: multiply; }
+    h1, h2, h3, .tagline, blockquote strong, .beliefs li, .mission p:last-child { font-family: var(--serif); font-weight: 400; line-height: 1.25; }
+    h1 { font-size: clamp(3.3rem, 12vw, 7rem); color: var(--bark); line-height: 1.05; }
+    h2 { font-size: clamp(2.3rem, 6vw, 3.5rem); color: var(--bark); }
+    h3 { font-size: 1.75rem; font-weight: 500; color: var(--moss); }
+    section { position: relative; isolation: isolate; text-align: center; padding: clamp(5rem, 11vw, 8rem) 1.25rem; scroll-margin-top: 0; }
+    .wrap { max-width: 62rem; margin: 0 auto; }
+    .eyebrow { font-size: .76rem; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--ochre); margin-bottom: 1rem; }
+
+    /* opening: framed, with a slowly turning mandala */
+    .hero { min-height: 92vh; min-height: 92svh; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
+             background: radial-gradient(50rem 36rem at 15% 10%, #d6e9da, transparent 70%), radial-gradient(50rem 36rem at 85% 90%, #d5e6f0, transparent 70%), linear-gradient(170deg, #e6f0e8, #e3edf3); }
+    .hero::before { content: ""; position: absolute; inset: 1.25rem; border: 1px solid rgba(166,132,68,.42); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: calc(1.25rem + 6px); border: 1px solid rgba(166,132,68,.18); pointer-events: none; }
+    .mandala { position: absolute; z-index: -1; top: 50%; left: 50%; width: max(62rem, 110vmin); translate: -50% -50%; fill: none; stroke: var(--ochre); stroke-width: .6; opacity: .17; }
+    .soon { border: 1px solid rgba(166,132,68,.42); border-radius: 99px; background: rgba(255,255,255,.6); font-size: .75rem; letter-spacing: .55em; padding: .5rem 1.4rem .5rem 1.95rem; text-transform: uppercase; color: var(--moss); }
+    .hero h1 { margin-top: 2rem; font-size: clamp(3.4rem, 13vw, 8rem); }
+    .tagline { font-size: clamp(1.5rem, 4vw, 2.2rem); font-style: italic; color: var(--ochre); }
+    .lead { max-width: 34rem; margin-top: 1.5rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2.5rem; padding-inline: 1.5rem; }
+    nav a { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--moss); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .3s; }
+    nav a:hover, nav a:focus-visible { border-color: var(--ochre); }
+
+    /* each part of the page flows into the next like water */
+    .vision::before, .journey::before, .beliefs::before, footer::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(2.5rem, 6vw, 5rem); background: no-repeat center / 100% 100%; }
+    .vision::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23e3ede3%22%20d%3D%22M0%2046C180%208%20360%206%20580%2034S980%2078%201180%2052S1370%2020%201440%2028V80H0Z%22/%3E%3C/svg%3E"); }
+    .journey::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23f7f4ea%22%20d%3D%22M0%2046C180%208%20360%206%20580%2034S980%2078%201180%2052S1370%2020%201440%2028V80H0Z%22/%3E%3C/svg%3E"); transform: scaleX(-1); }
+    .beliefs::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201440%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%2324393a%22%20d%3D%22M0%2046C180%208%20360%206%20580%2034S980%2078%201180%2052S1370%2020%201440%2028V80H0Z%22/%3E%3C/svg%3E"); }
+
+    .mission { background: var(--paper); overflow: visible; }
+    .rings { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(70rem, 100%); translate: -50% -50%; fill: none; stroke: #7fa79a; }
+    .mission p:last-child { max-width: 48rem; margin: 1.8rem auto 0; font-size: clamp(1.5rem, 3.2vw, 2rem); line-height: 1.65; }
+
+    .vision { background: var(--water); }
+    .vision svg { display: block; width: min(40rem, 100%); margin: 3rem auto; overflow: visible; filter: drop-shadow(0 16px 18px rgba(50,90,70,.16)); }
+    .back { fill: url(#petal-back); stroke: #b9788c; stroke-width: .6; }
+    .front { fill: url(#petal-front); stroke: #ab657b; stroke-width: .8; transition: fill .3s; }
+    a:hover .front, a:focus-visible .front { fill: #f0cbd6; }
+    .heart { fill: url(#gem-fill); stroke: var(--ochre); stroke-width: 1.2; }
+    .ring { fill: none; stroke: #6f9a8c; stroke-width: .5; opacity: .5; }
+    svg text { font-family: var(--serif); font-size: 21px; font-style: italic; text-anchor: middle; fill: var(--ink); }
+    .gem { font-style: normal; font-size: 16px; font-weight: 500; fill: var(--bark); }
+
+    /* practices rest on the water like leaves */
+    .cards { list-style: none; counter-reset: petal; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; margin-top: 3rem; text-align: left; }
+    .cards li { counter-increment: petal; padding: 2.5rem 2.1rem 2.8rem; border-radius: 4.5rem .6rem 4.5rem .6rem; scroll-margin-top: 2rem;
+                background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%236f9270%22%20stroke-width%3D%221%22%20opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M200%20200C150%20150%2090%2090%2010%2010M160%20160C160%20120%20170%2090%20196%2062M160%20160C120%20160%2090%20170%2062%20196M115%20115C112%2080%20122%2050%20148%2024M115%20115C80%20112%2050%20122%2024%20148M70%2070C68%2048%2076%2030%2092%2014M70%2070C48%2068%2030%2076%2014%2092%22/%3E%3C/svg%3E") no-repeat right bottom / 75%, linear-gradient(145deg, #fdfcf6, #f0f5e9);
+                box-shadow: 0 22px 34px -26px rgba(36,70,55,.55); transition: translate .5s; }
+    .cards li:nth-child(even) { border-radius: .6rem 4.5rem .6rem 4.5rem; }
+    .cards li:hover { translate: 0 -6px; }
+    .cards li:target { outline: 2px solid #ab657b; outline-offset: 5px; }
+    .cards li::before { content: counter(petal, upper-roman); display: block; font: 1.1rem var(--serif); color: var(--ochre); margin-bottom: .5rem; }
+    .cards h3 { margin-bottom: .5rem; }
+
+    /* the lineage grows along a single stem, with leaves of the Bodhi tree */
+    .journey { background: var(--paper); }
+    .journey ol { list-style: none; max-width: 44rem; margin: 3.5rem auto 0; text-align: left; }
+    .journey li { position: relative; padding: 0 0 3.5rem 4rem; }
+    .journey li::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 24px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%22120%22%20viewBox%3D%220%200%2024%20120%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%238aa585%22%20stroke-width%3D%221.4%22%20d%3D%22M12%200C22%2030%202%2090%2012%20120%22/%3E%3C/svg%3E") repeat-y; }
+    .journey li:last-child::after { bottom: auto; height: 1.6rem; }
+    .journey li::before { content: ""; position: absolute; z-index: 1; left: -1px; top: .1rem; width: 32px; height: 42px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2052%22%3E%3Cpath%20fill%3D%22%23a9c2a0%22%20stroke%3D%22%235d7d5c%22%20d%3D%22M20%206C27%200%2040%208%2037%2020C35%2030%2023%2033%2021%2040L20%2051L19%2040C17%2033%205%2030%203%2020C0%208%2013%200%2020%206Z%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%235d7d5c%22%20stroke-width%3D%22.8%22%20d%3D%22M20%208V46M20%2018L30%2013M20%2025L31%2022M20%2018L10%2013M20%2025L9%2022%22/%3E%3C/svg%3E") no-repeat center / contain; rotate: -24deg; }
+    .journey li:nth-child(even)::before { rotate: 24deg; }
+    .journey h3 { font-style: italic; font-size: 2rem; margin-bottom: .4rem; }
+
+    /* evening on the pond: beliefs as stepping stones */
+    .beliefs { background: linear-gradient(180deg, var(--deep), #1b2b2e); color: #e6eee9; overflow: visible; }
+    .beliefs h2, blockquote strong { color: #f4e8c6; }
+    .beliefs .eyebrow { color: #d9c28c; }
+    .moon { width: 4.5rem; height: 4.5rem; margin: 0 auto 1.5rem; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fffdf3, #ecdfb4); box-shadow: 0 0 50px 12px rgba(244,232,198,.22); }
+    .beliefs ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin: 3.5rem 0; }
+    .beliefs li { width: min(18rem, 100%); min-height: 12rem; display: grid; place-items: center; padding: 2rem; font-size: 1.6rem; line-height: 1.5;
+                  background: linear-gradient(160deg, #3b5553, #2c4444); border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
+                  box-shadow: 0 14px 0 -6px rgba(0,0,0,.18), 0 0 0 10px rgba(180,215,200,.05), 0 0 0 22px rgba(180,215,200,.03); }
+    .beliefs li:nth-child(2) { border-radius: 55% 45% 52% 48% / 46% 56% 44% 54%; translate: 0 1.5rem; }
+    .beliefs li:nth-child(3) { border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
+    blockquote { max-width: 38rem; margin: 4rem auto 0; }
+    blockquote strong { display: block; font-style: italic; font-size: clamp(2.4rem, 7vw, 3.6rem); }
+    footer { position: relative; text-align: center; padding: 2.5rem 1.25rem 3rem; background: #1b2b2e; color: #cfdcd5; font: 1.2rem/1.8 var(--serif); }
+
+    @media (max-width: 46rem) { .beliefs li:nth-child(2) { translate: none; } .journey li { padding-left: 3rem; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero > p, .hero h1, .hero nav { animation: rise 1.4s ease-out both; }
+      .hero h1 { animation-delay: .2s; } .tagline { animation-delay: .4s; } .lead { animation-delay: .6s; } .hero nav { animation-delay: .8s; }
+      .mandala { animation: turn 240s linear infinite; }
+      @supports (animation-timeline: view()) {
+        .mission > p, .cards li, .journey li, .beliefs li, blockquote { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+      }
     }
-    .scene { position: fixed; inset: 0; overflow: hidden; z-index: -1; }
-    .scene img, .scene canvas { width: 100%; height: 100%; object-fit: cover; object-position: 40% 0; transform-origin: 40% 50%;
-      filter: saturate(.55) brightness(.94) contrast(.92); }
-    /* soft shade at top and bottom so the words stay readable */
-    .scene::after { content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(28,42,40,.85) 0%, rgba(28,42,40,.1) 32%, rgba(28,42,40,.1) 56%, rgba(28,42,40,.92) 100%); }
-    h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 400; line-height: 1.2; text-wrap: balance; }
-    h1 em { color: var(--mint); }
-    .soon { margin-top: .7rem; font-size: .85rem; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--sky); }
-    #cue { font-size: clamp(1.6rem, 5vw, 2.2rem); font-style: italic; color: var(--mint); min-height: 1.4em; }
-    .invite { max-width: 32rem; margin: .3rem auto 0; line-height: 1.6; }
-    button { margin-top: .8rem; font: inherit; font-size: .85rem; color: #fff; background: rgba(255,255,255,.12);
-             border: 1px solid rgba(255,255,255,.45); border-radius: 99px; padding: .4rem 1.2rem; cursor: pointer; }
-    button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
-    .drop { position: fixed; width: 12rem; height: 4rem; margin: -2rem 0 0 -6rem; border: 1px solid var(--sky);
-            border-radius: 50%; pointer-events: none; animation: ripple 2.4s ease-out forwards; }
-    @keyframes ripple { from { transform: scale(.2); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
-    /* on tall screens show the whole flower, fading into the pond colour */
-    @media (max-aspect-ratio: 1/1) {
-      .scene img, .scene canvas { position: absolute; top: 50%; left: -14%; width: 156%; height: auto; margin-top: -58%;
-        -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
-        mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent); }
-    }
-    @media (prefers-reduced-motion: reduce) { .drop, button { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+    @keyframes turn { to { rotate: 360deg; } }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <img id="lotus" src="images/lotus-web.jpg" width="1800" height="1348" alt="A pink lotus in bloom beside a bud, among large green leaves">
-  </div>
-
   <header>
-    <h1>Insight India <em>Meditation</em></h1>
-    <p class="soon">Coming Soon</p>
+    <section class="hero">
+      <svg class="mandala" viewBox="-300 -300 600 600" aria-hidden="true"><circle r="150"/><circle r="232"/><circle r="240"/><circle r="296"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(0)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(15)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(30)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(45)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(60)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(75)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(90)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(105)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(120)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(135)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(150)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(165)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(180)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(195)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(210)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(225)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(240)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(255)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(270)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(285)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(300)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(315)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(330)"/><path d="M0 -150C-26 -175 -18 -212 0 -232C18 -212 26 -175 0 -150" transform="rotate(345)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(0)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(10)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(20)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(30)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(40)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(50)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(60)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(70)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(80)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(90)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(100)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(110)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(120)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(130)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(140)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(150)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(160)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(170)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(180)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(190)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(200)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(210)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(220)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(230)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(240)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(250)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(260)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(270)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(280)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(290)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(300)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(310)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(320)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(330)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(340)"/><path d="M0 -240C-20 -257 -14 -282 0 -296C14 -282 20 -257 0 -240" transform="rotate(350)"/></svg>
+      <p class="soon">Coming Soon</p>
+      <h1>InsightIndia</h1>
+      <p class="tagline">The Lotus of the Dhamma</p>
+      <p class="lead">A centre for insight meditation, rooted in India, the land where the Buddha walked, taught, and awakened.</p>
+      <nav aria-label="On this page"><a href="#mission">Mission</a><a href="#vision">Vision</a><a href="#homecoming">A Homecoming</a><a href="#beliefs">Guiding Beliefs</a></nav>
+    </section>
   </header>
 
+  <main>
+    <section class="mission" id="mission">
+      <svg class="rings" viewBox="-500 -200 1000 400" aria-hidden="true"><ellipse rx="90" ry="34" opacity="0.34"/><ellipse rx="165" ry="62" opacity="0.29"/><ellipse rx="240" ry="90" opacity="0.24"/><ellipse rx="315" ry="118" opacity="0.19"/><ellipse rx="390" ry="146" opacity="0.14"/><ellipse rx="465" ry="174" opacity="0.09"/></svg>
+      <p class="eyebrow">Our Mission</p>
+      <h2>Life itself is the practice</h2>
+      <p>To create, as a lotus of the Dhamma, a centre for insight meditation. To establish a living community where meditation is a way of seeing that transforms and where the path of awakening and liberation from suffering is practiced, studied, and realized. To provide offerings that are grounded in Theravāda teachings. To carry the ancient Indian wisdom of the Buddha into ordinary life.</p>
+    </section>
+
+    <section class="vision" id="vision">
+      <div class="wrap">
+        <p class="eyebrow">Our Vision</p>
+        <h2>We envision InsightIndia as a lotus</h2>
+        <p>The heart of the lotus is the Triple Gem. The petals encompass the community.</p>
+        <svg viewBox="-220 -200 440 400" role="group" aria-label="Lotus with the Triple Gem at its heart">
+          <defs>
+            <linearGradient id="petal-front" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffaf4"/><stop offset=".6" stop-color="#f7e2e8"/><stop offset="1" stop-color="#e3aebf"/></linearGradient>
+            <linearGradient id="petal-back" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f4dde3"/><stop offset="1" stop-color="#d296aa"/></linearGradient>
+            <radialGradient id="gem-fill"><stop offset="0" stop-color="#fffbef"/><stop offset="1" stop-color="#f1ddab"/></radialGradient>
+          </defs>
+          <circle class="ring" r="162"/><circle class="ring" r="55"/>
+          <path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(30)"/><path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(90)"/><path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(150)"/><path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(210)"/><path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(270)"/><path class="back" d="M0-40C-32-60-28-96 0-118C28-96 32-60 0-40Z" transform="rotate(330)"/><a href="#retreats" aria-label="Retreats"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(0)"/><text x="0" y="-172">Retreats</text></a><a href="#study" aria-label="Study"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(60)"/><text x="172" y="-92">Study</text></a><a href="#meditation" aria-label="Meditation"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(120)"/><text x="172" y="102">Meditation</text></a><a href="#community" aria-label="Community"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(180)"/><text x="0" y="186">Community</text></a><a href="#daily-life" aria-label="Daily Life"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(240)"/><text x="-172" y="102">Daily Life</text></a><a href="#dana" aria-label="Dāna"><path class="front" d="M0-46C-46-62-44-122 0-152C44-122 46-62 0-46Z" transform="rotate(300)"/><text x="-172" y="-92">Dāna</text></a>
+          <circle class="heart" r="46"/>
+          <text class="gem" y="-14">Buddha</text><text class="gem" y="5">Dhamma</text><text class="gem" y="24">Saṅgha</text>
+        </svg>
+        <ul class="cards">
+        <li id="retreats"><h3>Retreats</h3><p>Silent residential retreats in the vipassanā tradition, from short introductions to sustained practice, online for now and eventually in person.</p></li>
+        <li id="study"><h3>Study</h3><p>Engagement with the Buddha’s teachings and a deep inquiry into the nature of the mind, taught in an accessible form to contemporary practitioners.</p></li>
+        <li id="meditation"><h3>Meditation</h3><p>Regular sittings and courses in mindfulness (<i>satipaṭṭhāna</i>), concentration (<i>samādhi</i>), and the four <i>brahmavihāras</i> — loving-kindness, compassion, sympathetic joy, and equanimity.</p></li>
+        <li id="community"><h3>Community</h3><p>Practice communities and <i>kalyāṇa-mittatā</i> (spiritual friendship) that sustain and nurture as awakening unfolds in the company of others walking the path.</p></li>
+        <li id="daily-life"><h3>Daily Life</h3><p>The integration of Dhamma practice into work, relationship, and the ordinary conditions of Indian life.</p></li>
+        <li id="dana"><h3>Dāna</h3><p>The practice of generosity and community care towards all sentient beings.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="journey" id="homecoming">
+      <p class="eyebrow">Our Lineage</p>
+      <h2>A Homecoming</h2>
+      <ol>
+        <li><h3>12th century</h3><p>Although Buddha’s teachings disappeared from India in the 12<sup>th</sup> century, the original Theravada lineage (“Way of the Elders”) was preserved in the forest monasteries of Sri Lanka, Thailand, and Burma. Central to these teachings is Vipassana, a style of meditation that means “insight” into the true nature of phenomena.</p></li>
+        <li><h3>20th century</h3><p>In the twentieth century they were carried back into India from Burma by Anagārika Munindra and S.N. Goenka, who taught at Bodh Gaya and then opened the practice to a generation of Indian and Western students.</p></li>
+        <li><h3>1975</h3><p>Among those students were Joseph Goldstein and Sharon Salzberg, who, together with Jack Kornfield (who returned from training with Ajahn Chah in the Thai forest tradition) co-founded the Insight Meditation Society in 1975. Kornfield later established Spirit Rock in California.</p></li>
+        <li><h3>1985 onwards</h3><p>Many urban insight meditation centers were established in many cities starting with Cambridge Boston in 1985 and including InsightLA founded by our supporter Trudy Goodman.</p></li>
+        <li><h3>Today</h3><p>What they built over the past half-century is now, with gratitude, offered back to the land in which the Dhamma first arose. InsightIndia stands in this lineage and offers it, with humility, to a new generation of practitioners in India.</p></li>
+      </ol>
+    </section>
+
+    <section class="beliefs" id="beliefs">
+      <div class="wrap">
+        <div class="moon" aria-hidden="true"></div>
+        <p class="eyebrow">Guiding Beliefs</p>
+        <h2>Come and see</h2>
+        <ul>
+          <li>The mind can be known.</li>
+          <li>Suffering can be understood at its root.</li>
+          <li>Liberation is possible in this very life.</li>
+        </ul>
+        <blockquote><strong lang="pi">ehipassiko</strong><p>The Dhamma is “come and see.” It is not to be believed on authority, but to be tested in the laboratory of one’s own experience.</p></blockquote>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <p id="cue">Breathe</p>
-    <p class="invite">While we prepare this space, take one slow breath with us.<br>In for four, hold for four, out for six.</p>
-    <button type="button" id="pause" aria-pressed="false">Pause</button>
+    <p>InsightIndia · The Lotus of the Dhamma</p>
+    <p>Coming Soon</p>
   </footer>
-
-  <script>
-    let photo = document.getElementById('lotus');
-    const cue = document.getElementById('cue');
-    const button = document.getElementById('pause');
-    // The flower sways on its stem and opens a little with each breath.
-    // Only the area around each bloom moves; the photo itself is not changed.
-    const SHADER = `
-      precision mediump float;
-      uniform sampler2D photo;
-      uniform float time, open;
-      varying vec2 at;
-      float area(vec2 p, vec2 centre, vec2 size) {
-        return 1.0 - smoothstep(0.55, 1.45, length((p - centre) / size));
-      }
-      vec2 sway(vec2 p, vec2 pivot, float angle) {
-        vec2 d = (p - pivot) * vec2(1.336, 1.0);
-        return vec2(-d.y, d.x) * angle / vec2(1.336, 1.0);
-      }
-      void main() {
-        float flower = area(at, vec2(0.42, 0.40), vec2(0.31, 0.24));
-        float bud = area(at, vec2(0.685, 0.70), vec2(0.085, 0.155));
-        vec2 move = flower * sway(at, vec2(0.44, 1.0), 0.030 * sin(time * 0.9) + 0.012 * sin(time * 2.1 + 1.0));
-        move += bud * sway(at, vec2(0.67, 1.0), 0.045 * sin(time * 1.1 + 2.0));
-        move += flower * (at - vec2(0.44, 0.58)) * (0.06 * open - 0.02);
-        // a light breeze through the leaves
-        move += (1.0 - flower) * (1.0 - bud) * 0.0035 *
-          vec2(sin(at.y * 11.0 + time * 1.1), cos(at.x * 9.0 + time * 0.8));
-        gl_FragColor = texture2D(photo, at - move);
-      }`;
-    let draw = () => {};
-
-    function startMotion() {
-      const source = new Image();
-      source.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = source.width;
-        canvas.height = source.height;
-        const gl = canvas.getContext('webgl');
-        if (!gl) return; // the still photo stays
-        const program = gl.createProgram();
-        for (const [type, code] of [
-          [gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 at; void main() { at = vec2(p.x + 1.0, 1.0 - p.y) / 2.0; gl_Position = vec4(p, 0, 1); }'],
-          [gl.FRAGMENT_SHADER, SHADER]
-        ]) {
-          const shader = gl.createShader(type);
-          gl.shaderSource(shader, code);
-          gl.compileShader(shader);
-          gl.attachShader(program, shader);
-        }
-        gl.linkProgram(program);
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-        gl.useProgram(program);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        gl.enableVertexAttribArray(0);
-        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]])
-          gl.texParameteri(gl.TEXTURE_2D, key, value);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
-        const time = gl.getUniformLocation(program, 'time');
-        const amount = gl.getUniformLocation(program, 'open');
-        draw = (seconds, open) => {
-          gl.uniform1f(time, seconds);
-          gl.uniform1f(amount, open);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-        };
-        draw(elapsed, 0);
-        canvas.setAttribute('role', 'img');
-        canvas.setAttribute('aria-label', photo.alt);
-        photo.replaceWith(canvas);
-        photo = canvas;
-      };
-      // A page opened straight from disk may only animate a picture embedded in a script
-      if (location.protocol === 'file:') {
-        const data = document.createElement('script');
-        data.src = 'images/lotus-data.js';
-        data.onload = () => { source.src = window.LOTUS_DATA; };
-        document.body.appendChild(data);
-      } else {
-        source.src = photo.getAttribute('src');
-      }
-    }
-
-    const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
-    let elapsed = 0, last = null, paused = false;
-
-    // The photo draws gently closer as you breathe in, and settles as you breathe out
-    function frame(now) {
-      if (last !== null && !paused) elapsed += (now - last) / 1000;
-      last = now;
-      const t = elapsed % 14;
-      const [word, open] = t < 4 ? ['Breathe in', ease(t / 4)]
-                         : t < 8 ? ['Hold', 1]
-                         : ['Breathe out', 1 - ease((t - 8) / 6)];
-      if (cue.textContent !== word) cue.textContent = word;
-      photo.style.transform = `scale(${1 + .07 * open})`;
-      photo.style.filter = `saturate(.55) contrast(.92) brightness(${.9 + .08 * open})`;
-      draw(elapsed, open);
-      requestAnimationFrame(frame);
-    }
-
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      startMotion();
-      requestAnimationFrame(frame);
-      // A touch anywhere sends a ripple across the water
-      addEventListener('pointerdown', e => {
-        if (paused || e.target.closest('button')) return;
-        const drop = document.createElement('span');
-        drop.className = 'drop';
-        drop.style.left = e.clientX + 'px';
-        drop.style.top = e.clientY + 'px';
-        drop.addEventListener('animationend', () => drop.remove());
-        document.body.appendChild(drop);
-      });
-      button.addEventListener('click', () => {
-        paused = !paused;
-        button.textContent = paused ? 'Resume' : 'Pause';
-        button.setAttribute('aria-pressed', paused);
-      });
-    }
-  </script>
 </body>
 </html>
