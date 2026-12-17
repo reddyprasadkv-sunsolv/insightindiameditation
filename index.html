@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insight India Meditation | Coming Soon</title>
+  <meta name="description" content="Insight India Meditation is coming soon. While we prepare, take one slow breath with us.">
+  <meta name="theme-color" content="#0e2621">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23dcf1ee'/%3E%3Cpath d='M16 6c4 4 5 9 0 17C11 15 12 10 16 6zM5 13c6 0 10 3 11 10-7 0-10-3-11-10zM27 13c-6 0-10 3-11 10 7 0 10-3 11-10z' fill='%232f6f6a'/%3E%3C/svg%3E">
+  <style>
+    :root { --mint: #cdeed5; --sky: #d3ecfa; --night: #0e2621; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 4svh, 2.75rem) 1.25rem 1.25rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      color: #fff; text-align: center; background: var(--night); isolation: isolate;
+      text-shadow: 0 1px 14px rgba(4, 20, 16, .85);
+    }
+    .scene { position: fixed; inset: 0; overflow: hidden; z-index: -1; }
+    .scene img, .scene canvas { width: 100%; height: 100%; object-fit: cover; object-position: 40% 0; transform-origin: 40% 50%; }
+    /* soft shade at top and bottom so the words stay readable */
+    .scene::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(9,36,40,.82) 0%, rgba(9,36,40,0) 30%, rgba(8,32,24,0) 58%, rgba(8,32,24,.9) 100%); }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+    h1 em { color: var(--mint); }
+    .soon { margin-top: .7rem; font-size: .85rem; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--sky); }
+    #cue { font-size: clamp(1.6rem, 5vw, 2.2rem); font-style: italic; color: var(--mint); min-height: 1.4em; }
+    .invite { max-width: 32rem; margin: .3rem auto 0; line-height: 1.6; }
+    button { margin-top: .8rem; font: inherit; font-size: .85rem; color: #fff; background: rgba(255,255,255,.12);
+             border: 1px solid rgba(255,255,255,.45); border-radius: 99px; padding: .4rem 1.2rem; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    .drop { position: fixed; width: 12rem; height: 4rem; margin: -2rem 0 0 -6rem; border: 1px solid var(--sky);
+            border-radius: 50%; pointer-events: none; animation: ripple 2.4s ease-out forwards; }
+    @keyframes ripple { from { transform: scale(.2); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+    /* on tall screens show the whole flower, fading into the pond colour */
+    @media (max-aspect-ratio: 1/1) {
+      .scene img, .scene canvas { position: absolute; top: 50%; left: -14%; width: 156%; height: auto; margin-top: -58%;
+        -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent);
+        mask-image: linear-gradient(transparent, #000 16%, #000 80%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) { .drop, button { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <img id="lotus" src="images/lotus-web.jpg" width="1800" height="1348" alt="A pink lotus in bloom beside a bud, among large green leaves">
+  </div>
+
+  <header>
+    <h1>Insight India <em>Meditation</em></h1>
+    <p class="soon">Coming Soon</p>
+  </header>
+
+  <footer>
+    <p id="cue">Breathe</p>
+    <p class="invite">While we prepare this space, take one slow breath with us.<br>In for four, hold for four, out for six.</p>
+    <button type="button" id="pause" aria-pressed="false">Pause</button>
+  </footer>
+
+  <script>
+    let photo = document.getElementById('lotus');
+    const cue = document.getElementById('cue');
+    const button = document.getElementById('pause');
+    // The flower sways on its stem and opens a little with each breath.
+    // Only the area around each bloom moves; the photo itself is not changed.
+    const SHADER = `
+      precision mediump float;
+      uniform sampler2D photo;
+      uniform float time, open;
+      varying vec2 at;
+      float area(vec2 p, vec2 centre, vec2 size) {
+        return 1.0 - smoothstep(0.55, 1.45, length((p - centre) / size));
+      }
+      vec2 sway(vec2 p, vec2 pivot, float angle) {
+        vec2 d = (p - pivot) * vec2(1.336, 1.0);
+        return vec2(-d.y, d.x) * angle / vec2(1.336, 1.0);
+      }
+      void main() {
+        float flower = area(at, vec2(0.42, 0.40), vec2(0.31, 0.24));
+        float bud = area(at, vec2(0.685, 0.70), vec2(0.085, 0.155));
+        vec2 move = flower * sway(at, vec2(0.44, 1.0), 0.030 * sin(time * 0.9) + 0.012 * sin(time * 2.1 + 1.0));
+        move += bud * sway(at, vec2(0.67, 1.0), 0.045 * sin(time * 1.1 + 2.0));
+        move += flower * (at - vec2(0.44, 0.58)) * (0.06 * open - 0.02);
+        // a light breeze through the leaves
+        move += (1.0 - flower) * (1.0 - bud) * 0.0035 *
+          vec2(sin(at.y * 11.0 + time * 1.1), cos(at.x * 9.0 + time * 0.8));
+        gl_FragColor = texture2D(photo, at - move);
+      }`;
+    let draw = () => {};
+
+    function startMotion() {
+      const source = new Image();
+      source.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = source.width;
+        canvas.height = source.height;
+        const gl = canvas.getContext('webgl');
+        if (!gl) return; // the still photo stays
+        const program = gl.createProgram();
+        for (const [type, code] of [
+          [gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 at; void main() { at = vec2(p.x + 1.0, 1.0 - p.y) / 2.0; gl_Position = vec4(p, 0, 1); }'],
+          [gl.FRAGMENT_SHADER, SHADER]
+        ]) {
+          const shader = gl.createShader(type);
+          gl.shaderSource(shader, code);
+          gl.compileShader(shader);
+          gl.attachShader(program, shader);
+        }
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+        gl.useProgram(program);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        for (const [key, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]])
+          gl.texParameteri(gl.TEXTURE_2D, key, value);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, source);
+        const time = gl.getUniformLocation(program, 'time');
+        const amount = gl.getUniformLocation(program, 'open');
+        draw = (seconds, open) => {
+          gl.uniform1f(time, seconds);
+          gl.uniform1f(amount, open);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+        draw(elapsed, 0);
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', photo.alt);
+        photo.replaceWith(canvas);
+        photo = canvas;
+      };
+      // A page opened straight from disk may only animate a picture embedded in a script
+      if (location.protocol === 'file:') {
+        const data = document.createElement('script');
+        data.src = 'images/lotus-data.js';
+        data.onload = () => { source.src = window.LOTUS_DATA; };
+        document.body.appendChild(data);
+      } else {
+        source.src = photo.getAttribute('src');
+      }
+    }
+
+    const ease = t => (1 - Math.cos(Math.PI * t)) / 2;
+    let elapsed = 0, last = null, paused = false;
+
+    // The photo draws gently closer as you breathe in, and settles as you breathe out
+    function frame(now) {
+      if (last !== null && !paused) elapsed += (now - last) / 1000;
+      last = now;
+      const t = elapsed % 14;
+      const [word, open] = t < 4 ? ['Breathe in', ease(t / 4)]
+                         : t < 8 ? ['Hold', 1]
+                         : ['Breathe out', 1 - ease((t - 8) / 6)];
+      if (cue.textContent !== word) cue.textContent = word;
+      photo.style.transform = `scale(${1 + .07 * open})`;
+      photo.style.filter = `brightness(${.92 + .12 * open})`;
+      draw(elapsed, open);
+      requestAnimationFrame(frame);
+    }
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      startMotion();
+      requestAnimationFrame(frame);
+      // A touch anywhere sends a ripple across the water
+      addEventListener('pointerdown', e => {
+        if (paused || e.target.closest('button')) return;
+        const drop = document.createElement('span');
+        drop.className = 'drop';
+        drop.style.left = e.clientX + 'px';
+        drop.style.top = e.clientY + 'px';
+        drop.addEventListener('animationend', () => drop.remove());
+        document.body.appendChild(drop);
+      });
+      button.addEventListener('click', () => {
+        paused = !paused;
+        button.textContent = paused ? 'Resume' : 'Pause';
+        button.setAttribute('aria-pressed', paused);
+      });
+    }
+  </script>
+</body>
+</html>
