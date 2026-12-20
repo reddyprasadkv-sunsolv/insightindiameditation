@@ -33,7 +33,7 @@
     h1 { font-size: clamp(3.3rem, 12vw, 7rem); color: var(--bark); line-height: 1.05; }
     h2 { font-size: clamp(2.3rem, 6vw, 3.5rem); color: var(--bark); }
     h3 { font-size: 1.75rem; font-weight: 500; color: var(--moss); }
-    section { position: relative; isolation: isolate; text-align: center; padding: clamp(5rem, 11vw, 8rem) 1.25rem; scroll-margin-top: 0; }
+    section { position: relative; isolation: isolate; text-align: center; padding: clamp(3rem, 5.5vw, 4.25rem) 1.25rem clamp(4rem, 8vw, 6rem); scroll-margin-top: 0; }
     /* Pali words: a deeper lotus colour, upright and a little heavier, so the accent marks read clearly */
     .pali { color: #8e2c52; font-weight: 600; font-style: normal; }
     .beliefs .pali { color: #f6c9d8; }
@@ -101,13 +101,13 @@
     .beliefs h2, blockquote strong { color: #f4e8c6; }
     .beliefs .eyebrow { color: #d9c28c; }
     .moon { width: 4.5rem; height: 4.5rem; margin: 0 auto 1.5rem; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #fffdf3, #ecdfb4); box-shadow: 0 0 50px 12px rgba(244,232,198,.22); }
-    .beliefs ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin: 3.5rem 0; }
+    .beliefs ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin: 2.25rem 0; }
     .beliefs li { width: min(18rem, 100%); min-height: 12rem; display: grid; place-items: center; padding: 2rem; font-size: 1.6rem; line-height: 1.5;
                   background: linear-gradient(160deg, #3b5553, #2c4444); border-radius: 48% 52% 45% 55% / 55% 48% 52% 45%;
                   box-shadow: 0 14px 0 -6px rgba(0,0,0,.18), 0 0 0 10px rgba(180,215,200,.05), 0 0 0 22px rgba(180,215,200,.03); }
     .beliefs li:nth-child(2) { border-radius: 55% 45% 52% 48% / 46% 56% 44% 54%; translate: 0 1.5rem; }
     .beliefs li:nth-child(3) { border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%; }
-    blockquote { max-width: 38rem; margin: 4rem auto 0; }
+    blockquote { max-width: 38rem; margin: 2.75rem auto 0; }
     blockquote strong { display: block; font-style: italic; font-size: clamp(2.4rem, 7vw, 3.6rem); }
     footer { position: relative; text-align: center; padding: 2.5rem 1.25rem 3rem; background: #1b2b2e; color: #cfdcd5; font: 1.2rem/1.8 var(--serif); }
 
@@ -129,6 +129,9 @@
     .join .note { font-size: .9rem; margin-top: 1rem; }
     .join .note a { color: var(--moss); text-underline-offset: .2em; overflow-wrap: anywhere; }
     .join .status { font-weight: 600; color: var(--moss); min-height: 1.85em; }
+
+    .beliefs { padding-bottom: 2.75rem; }
+    section.join { padding-block: 2.75rem 3rem; }
 
     @media (max-width: 46rem) { .beliefs li:nth-child(2) { translate: none; } .journey li { padding-left: 3rem; } }
     @media (prefers-reduced-motion: no-preference) {
