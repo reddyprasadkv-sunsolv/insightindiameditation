@@ -1,0 +1,179 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: InsightIndia mailing list - public sign-up, admin-only list.
+
+Parameters:
+  AdminEmail:
+    Type: String
+    Description: Email of the person who may sign in and see the list. A temporary password is sent here.
+    AllowedPattern: '[^@\s]+@[^@\s]+\.[^@\s]+'
+  SiteOrigin:
+    Type: String
+    Default: https://insightindiameditation.org
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: email, AttributeType: S}]
+      KeySchema: [{AttributeName: email, KeyType: HASH}]
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+
+  Users:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: insightindia-admins
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: true}
+      Policies:
+        PasswordPolicy: {MinimumLength: 12, RequireLowercase: true, RequireUppercase: true, RequireNumbers: true, RequireSymbols: false}
+
+  Client:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Users
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+
+  Admin:
+    Type: AWS::Cognito::UserPoolUser
+    Properties:
+      UserPoolId: !Ref Users
+      Username: !Ref AdminEmail
+      DesiredDeliveryMediums: [EMAIL]
+      UserAttributes:
+        - {Name: email, Value: !Ref AdminEmail}
+        - {Name: email_verified, Value: 'true'}
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: 'sts:AssumeRole'}]
+      ManagedPolicyArns: ['arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole']
+      Policies:
+        - PolicyName: table
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement: [{Effect: Allow, Action: ['dynamodb:PutItem', 'dynamodb:Scan', 'dynamodb:DeleteItem'], Resource: !GetAtt Table.Arn}]
+
+  Fn:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Role: !GetAtt Role.Arn
+      Timeout: 10
+      Environment: {Variables: {TABLE: !Ref Table}}
+      Code:
+        ZipFile: |
+          import json, os, re, datetime
+          import boto3
+          from botocore.exceptions import ClientError
+
+          table = boto3.resource('dynamodb').Table(os.environ['TABLE'])
+          EMAIL = re.compile(r'^[^@\s<>",;]+@[^@\s<>",;]+\.[^@\s<>",;]{2,}$')
+
+          def reply(code, body):
+              return {'statusCode': code, 'headers': {'content-type': 'application/json', 'cache-control': 'no-store'}, 'body': json.dumps(body)}
+
+          def handler(event, context):
+              route = event.get('routeKey')
+              if route == 'GET /subscribers':
+                  items, args = [], {}
+                  while True:
+                      page = table.scan(**args)
+                      items += page['Items']
+                      if 'LastEvaluatedKey' not in page:
+                          break
+                      args = {'ExclusiveStartKey': page['LastEvaluatedKey']}
+                  items.sort(key=lambda i: i.get('joined', ''), reverse=True)
+                  return reply(200, {'subscribers': items})
+              try:
+                  data = json.loads(event.get('body') or '{}')
+                  email = str(data.get('email', '')).strip().lower()
+              except (ValueError, AttributeError):
+                  return reply(400, {'error': 'bad request'})
+              if route == 'DELETE /subscribers':
+                  table.delete_item(Key={'email': email})
+                  return reply(200, {'ok': True})
+              if route == 'POST /subscribe':
+                  if data.get('website'):  # hidden field only bots fill in
+                      return reply(200, {'ok': True})
+                  if len(email) > 254 or not EMAIL.match(email):
+                      return reply(400, {'error': 'invalid email'})
+                  try:
+                      table.put_item(Item={'email': email, 'joined': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')},
+                                     ConditionExpression='attribute_not_exists(email)')
+                  except ClientError as e:
+                      if e.response['Error']['Code'] != 'ConditionalCheckFailedException':
+                          raise
+                  return reply(200, {'ok': True})  # same answer whether or not already listed
+              return reply(404, {'error': 'not found'})
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: insightindia-mailing-list
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref SiteOrigin]
+        AllowMethods: [GET, POST, DELETE]
+        AllowHeaders: [content-type, authorization]
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Fn.Arn
+      PayloadFormatVersion: '2.0'
+
+  Authorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref Api
+      Name: admins
+      AuthorizerType: JWT
+      IdentitySource: ['$request.header.Authorization']
+      JwtConfiguration:
+        Issuer: !GetAtt Users.ProviderURL
+        Audience: [!Ref Client]
+
+  Subscribe:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref Api, RouteKey: 'POST /subscribe', Target: !Sub 'integrations/${Integration}'}
+  List:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref Api, RouteKey: 'GET /subscribers', Target: !Sub 'integrations/${Integration}', AuthorizationType: JWT, AuthorizerId: !Ref Authorizer}
+  Remove:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref Api, RouteKey: 'DELETE /subscribers', Target: !Sub 'integrations/${Integration}', AuthorizationType: JWT, AuthorizerId: !Ref Authorizer}
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [Subscribe, List, Remove]
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingRateLimit: 5, ThrottlingBurstLimit: 10}
+
+  Permission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Fn
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*'
+
+Outputs:
+  ApiUrl: {Value: !GetAtt Api.ApiEndpoint}
+  ClientId: {Value: !Ref Client}
+  Region: {Value: !Ref 'AWS::Region'}

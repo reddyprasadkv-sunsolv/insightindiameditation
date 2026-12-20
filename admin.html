@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>InsightIndia mailing list (admin)</title>
+  <style>
+    body { font: 400 1rem/1.6 system-ui, sans-serif; color: #3a453f; background: #f7f4ea; margin: 0; padding: 2rem 1rem; }
+    main { max-width: 42rem; margin: 0 auto; }
+    h1 { color: #4d2f22; font: 400 2rem/1.2 Georgia, serif; }
+    form { display: grid; gap: .5rem; max-width: 22rem; }
+    input, button { font: inherit; padding: .6rem .8rem; border-radius: .4rem; border: 1px solid #86672c; }
+    button { background: #3f5d4c; color: #fff; border-color: #3f5d4c; cursor: pointer; }
+    button.plain { background: none; color: #3f5d4c; padding: .2rem .6rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+    .bar strong { margin-right: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid #e3ede3; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    #message { color: #8e2c52; min-height: 1.6em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Mailing list</h1>
+    <p id="message" role="status"></p>
+    <form id="login">
+      <label for="user">Email</label><input id="user" type="email" autocomplete="username" required>
+      <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <form id="change" hidden>
+      <label for="fresh">Choose a new password (12 or more characters, with upper case, lower case and a number)</label>
+      <input id="fresh" type="password" autocomplete="new-password" minlength="12" required>
+      <button type="submit">Save password</button>
+    </form>
+    <section id="list" hidden>
+      <div class="bar"><strong id="count"></strong><button id="download" type="button">Download CSV</button><button id="out" type="button" class="plain">Sign out</button></div>
+      <table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <script src="list-config.js"></script>
+  <script>
+    (function () {
+      var c = window.LIST, $ = function (id) { return document.getElementById(id); };
+      var token = null, challenge = null, people = [];
+      function say(text) { $("message").textContent = text || ""; }
+      function cognito(action, body) {
+        return fetch(c.auth || "https://cognito-idp." + c.region + ".amazonaws.com/", { method: "POST",
+          headers: { "content-type": "application/x-amz-json-1.1", "x-amz-target": "AWSCognitoIdentityProviderService." + action },
+          body: JSON.stringify(body) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || "Sign-in failed."); return j; }); });
+      }
+      function api(method, body) {
+        return fetch(c.api + "/subscribers", { method: method, headers: { "content-type": "application/json", authorization: "Bearer " + token },
+          body: body && JSON.stringify(body) })
+          .then(function (r) { if (r.status === 401) { signOut(); throw new Error("Your session ended. Please sign in again."); }
+                               if (!r.ok) throw new Error("Could not reach the list. Please try again."); return r.json(); });
+      }
+      function signOut() { token = challenge = null; people = []; $("list").hidden = $("change").hidden = true; $("login").hidden = false; $("login").reset(); $("change").reset(); document.querySelector("tbody").textContent = ""; }
+      function show() {
+        var rows = document.querySelector("tbody"); rows.textContent = "";
+        people.forEach(function (p) {
+          var tr = rows.insertRow(); tr.insertCell().textContent = p.email; tr.insertCell().textContent = new Date(p.joined).toLocaleDateString();
+          var b = document.createElement("button"); b.type = "button"; b.className = "plain"; b.textContent = "Remove";
+          b.onclick = function () {
+            if (!confirm("Remove " + p.email + " from the list?")) return;
+            api("DELETE", { email: p.email }).then(load).catch(function (e) { say(e.message); });
+          };
+          tr.insertCell().appendChild(b);
+        });
+        $("count").textContent = people.length + (people.length === 1 ? " person" : " people");
+      }
+      function load() { return api("GET").then(function (j) { people = j.subscribers; show(); say(""); }); }
+      function enter(result) {
+        if (result.ChallengeName === "NEW_PASSWORD_REQUIRED") { challenge = result; $("login").hidden = true; $("change").hidden = false; say(""); return; }
+        if (!result.AuthenticationResult) throw new Error("This sign-in step is not supported.");
+        token = result.AuthenticationResult.AccessToken;
+        $("login").hidden = $("change").hidden = true; $("list").hidden = false; $("login").reset(); $("change").reset();
+        return load();
+      }
+      $("login").onsubmit = function (e) {
+        e.preventDefault(); say("Signing in…");
+        var name = $("user").value.trim().toLowerCase();
+        cognito("InitiateAuth", { AuthFlow: "USER_PASSWORD_AUTH", ClientId: c.clientId, AuthParameters: { USERNAME: name, PASSWORD: $("pass").value } })
+          .then(function (r) { r.name = name; return enter(r); }).catch(function (err) { say(err.message); });
+      };
+      $("change").onsubmit = function (e) {
+        e.preventDefault(); say("Saving…");
+        cognito("RespondToAuthChallenge", { ChallengeName: "NEW_PASSWORD_REQUIRED", ClientId: c.clientId, Session: challenge.Session,
+          ChallengeResponses: { USERNAME: challenge.name, NEW_PASSWORD: $("fresh").value } })
+          .then(enter).catch(function (err) { say(err.message); });
+      };
+      $("out").onclick = function () { signOut(); say(""); };
+      $("download").onclick = function () {
+        // a leading = + - @ would be run as a formula by spreadsheet programs
+        var cell = function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+        var csv = "email,joined\n" + people.map(function (p) { return cell(p.email) + "," + cell(p.joined); }).join("\n");
+        var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "insightindia-mailing-list.csv"; a.click(); URL.revokeObjectURL(a.href);
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -21,7 +21,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23dcf1ee'/%3E%3Cpath d='M16 6c4 4 5 9 0 17C11 15 12 10 16 6zM5 13c6 0 10 3 11 10-7 0-10-3-11-10zM27 13c-6 0-10 3-11 10 7 0 10-3 11-10z' fill='%232f6f6a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;1,300&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300&display=swap">
   <style>
     :root { --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif; --sans: "Source Sans 3", system-ui, sans-serif;
             --ink: #3a453f; --bark: #4d2f22; --moss: #3f5d4c; --ochre: #86672c; --paper: #f7f4ea; --water: #e3ede3; --sky: #dcebf1; --deep: #24393a; }
@@ -34,6 +34,9 @@
     h2 { font-size: clamp(2.3rem, 6vw, 3.5rem); color: var(--bark); }
     h3 { font-size: 1.75rem; font-weight: 500; color: var(--moss); }
     section { position: relative; isolation: isolate; text-align: center; padding: clamp(5rem, 11vw, 8rem) 1.25rem; scroll-margin-top: 0; }
+    /* Pali words: a deeper lotus colour, upright and a little heavier, so the accent marks read clearly */
+    .pali { color: #8e2c52; font-weight: 600; font-style: normal; }
+    .beliefs .pali { color: #f6c9d8; }
     .wrap { max-width: 62rem; margin: 0 auto; }
     .eyebrow { font-size: .76rem; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: var(--ochre); margin-bottom: 1rem; }
 
@@ -108,6 +111,24 @@
     blockquote strong { display: block; font-style: italic; font-size: clamp(2.4rem, 7vw, 3.6rem); }
     footer { position: relative; text-align: center; padding: 2.5rem 1.25rem 3rem; background: #1b2b2e; color: #cfdcd5; font: 1.2rem/1.8 var(--serif); }
 
+    .credit { max-width: 26rem; margin: 1.5rem auto 0; padding-top: 1.1rem; border-top: 1px solid rgba(217,194,140,.3); font: italic 1.05rem/1.7 var(--serif); color: #b9c9c1; }
+    .credit a { color: #f4e8c6; text-underline-offset: .25em; text-decoration-color: rgba(244,232,198,.45); white-space: nowrap; }
+    .credit a:hover, .credit a:focus-visible { text-decoration-color: currentColor; }
+
+    /* mailing list */
+    .join { background: var(--water); }
+    .join[hidden] { display: none; }
+    .join h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
+    .join form { max-width: 34rem; margin: 2rem auto 0; }
+    .join label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .join .row { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .join input[type=email] { flex: 1 1 16rem; min-width: 0; font: inherit; color: var(--ink); padding: .65rem 1.3rem; border: 1px solid #86672c; border-radius: 99px; background: #fff; }
+    .join button { flex: 1 0 7rem; font: 600 1rem var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .65rem 1.8rem; border: 0; border-radius: 99px; background: var(--moss); color: #fff; cursor: pointer; }
+    .join button:disabled { opacity: .6; cursor: wait; }
+    .join .trap { position: absolute; left: -9999px; }
+    .join .note { font-size: .9rem; margin-top: 1rem; }
+    .join .status { font-weight: 600; color: var(--moss); min-height: 1.85em; }
+
     @media (max-width: 46rem) { .beliefs li:nth-child(2) { translate: none; } .journey li { padding-left: 3rem; } }
     @media (prefers-reduced-motion: no-preference) {
       .hero > p, .hero h1, .hero nav { animation: rise 1.4s ease-out both; }
@@ -139,7 +160,7 @@
       <svg class="rings" viewBox="-500 -200 1000 400" aria-hidden="true"><ellipse rx="90" ry="34" opacity="0.34"/><ellipse rx="165" ry="62" opacity="0.29"/><ellipse rx="240" ry="90" opacity="0.24"/><ellipse rx="315" ry="118" opacity="0.19"/><ellipse rx="390" ry="146" opacity="0.14"/><ellipse rx="465" ry="174" opacity="0.09"/></svg>
       <p class="eyebrow">Our Mission</p>
       <h2>Life itself is the practice</h2>
-      <p>To create, as a lotus of the Dhamma, a centre for insight meditation. To establish a living community where meditation is a way of seeing that transforms and where the path of awakening and liberation from suffering is practiced, studied, and realized. To provide offerings that are grounded in Theravāda teachings. To carry the ancient Indian wisdom of the Buddha into ordinary life.</p>
+      <p>To create, as a lotus of the <span class="pali" lang="pi">Dhamma</span>, a centre for insight meditation. To establish a living community where meditation is a way of seeing that transforms and where the path of awakening and liberation from suffering is practiced, studied, and realized. To provide offerings that are grounded in <span class="pali" lang="pi">Theravāda</span> teachings. To carry the ancient Indian wisdom of the Buddha into ordinary life.</p>
     </section>
 
     <section class="vision" id="vision">
@@ -159,12 +180,12 @@
           <text class="gem" y="-14">Buddha</text><text class="gem" y="5">Dhamma</text><text class="gem" y="24">Saṅgha</text>
         </svg>
         <ul class="cards">
-        <li id="retreats"><h3>Retreats</h3><p>Silent residential retreats in the vipassanā tradition, from short introductions to sustained practice, online for now and eventually in person.</p></li>
+        <li id="retreats"><h3>Retreats</h3><p>Silent residential retreats in the <span class="pali" lang="pi">vipassanā</span> tradition, from short introductions to sustained practice, online for now and eventually in person.</p></li>
         <li id="study"><h3>Study</h3><p>Engagement with the Buddha’s teachings and a deep inquiry into the nature of the mind, taught in an accessible form to contemporary practitioners.</p></li>
-        <li id="meditation"><h3>Meditation</h3><p>Regular sittings and courses in mindfulness (<i>satipaṭṭhāna</i>), concentration (<i>samādhi</i>), and the four <i>brahmavihāras</i> — loving-kindness, compassion, sympathetic joy, and equanimity.</p></li>
-        <li id="community"><h3>Community</h3><p>Practice communities and <i>kalyāṇa-mittatā</i> (spiritual friendship) that sustain and nurture as awakening unfolds in the company of others walking the path.</p></li>
-        <li id="daily-life"><h3>Daily Life</h3><p>The integration of Dhamma practice into work, relationship, and the ordinary conditions of Indian life.</p></li>
-        <li id="dana"><h3>Dāna</h3><p>The practice of generosity and community care towards all sentient beings.</p></li>
+        <li id="meditation"><h3>Meditation</h3><p>Regular sittings and courses in mindfulness (<span class="pali" lang="pi">satipaṭṭhāna</span>), concentration (<span class="pali" lang="pi">samādhi</span>), and the four <span class="pali" lang="pi">brahmavihāras</span> — loving-kindness, compassion, sympathetic joy, and equanimity.</p></li>
+        <li id="community"><h3>Community</h3><p>Practice communities and <span class="pali" lang="pi">kalyāṇa-mittatā</span> (spiritual friendship) that sustain and nurture as awakening unfolds in the company of others walking the path.</p></li>
+        <li id="daily-life"><h3>Daily Life</h3><p>The integration of <span class="pali" lang="pi">Dhamma</span> practice into work, relationship, and the ordinary conditions of Indian life.</p></li>
+        <li id="dana"><h3><span class="pali" lang="pi">Dāna</span></h3><p>The practice of generosity and community care towards all sentient beings.</p></li>
         </ul>
       </div>
     </section>
@@ -173,12 +194,12 @@
       <p class="eyebrow">Our Lineage</p>
       <h2>A Homecoming</h2>
       <ol>
-        <li><h3>530 BCE</h3><p>Gautama Buddha attained enlightenment beneath the Bodhi Tree in Bodh Gaya and spent the next 40 years sharing a practical path to let go of <i lang="pi">dukkha</i> (the spectrum from subtle dissatisfaction to deep suffering) and cultivate <i lang="pi">sukha</i> (lasting contentment and equanimity). For centuries, these teachings shaped daily life and spiritual practice across India.</p></li>
-        <li><h3>12th century</h3><p>Although Buddha’s teachings disappeared from India in the 12<sup>th</sup> century, the original Theravada lineage (“Way of the Elders”) was preserved in the forest monasteries of Sri Lanka, Thailand, and Burma. Central to these teachings is Vipassana, a style of meditation that means “insight” into the true nature of phenomena.</p></li>
+        <li><h3>530 BCE</h3><p>Gautama Buddha attained enlightenment beneath the Bodhi Tree in Bodh Gaya and spent the next 40 years sharing a practical path to let go of <span class="pali" lang="pi">dukkha</span> (the spectrum from subtle dissatisfaction to deep suffering) and cultivate <span class="pali" lang="pi">sukha</span> (lasting contentment and equanimity). For centuries, these teachings shaped daily life and spiritual practice across India.</p></li>
+        <li><h3>12th century</h3><p>Although Buddha’s teachings disappeared from India in the 12<sup>th</sup> century, the original <span class="pali" lang="pi">Theravada</span> lineage (“Way of the Elders”) was preserved in the forest monasteries of Sri Lanka, Thailand, and Burma. Central to these teachings is <span class="pali" lang="pi">Vipassana</span>, a style of meditation that means “insight” into the true nature of phenomena.</p></li>
         <li><h3>Late 1960s</h3><p>In the twentieth century they were carried back into India from Burma by Anagārika Munindra and S.N. Goenka, who taught at Bodh Gaya and then opened the practice to a generation of Indian and Western students.</p></li>
         <li><h3>Early 1970s</h3><p>Among those students were Joseph Goldstein and Sharon Salzberg, who, together with Jack Kornfield (who returned from training with Ajahn Chah in the Thai forest tradition) co-founded the Insight Meditation Society in 1975. Jack Kornfield later started Spirit Rock in California.</p></li>
         <li><h3>1985 onwards</h3><p>Many urban insight meditation centers were established in many cities starting with Cambridge Boston in 1985 and including InsightLA founded by our supporter Trudy Goodman.</p></li>
-        <li><h3>Today</h3><p>What they built over the past half-century is now, with gratitude, offered back to the land in which the Dhamma first arose. InsightIndia stands in this lineage and offers it, with humility, to a new generation of practitioners in India.</p></li>
+        <li><h3>Today</h3><p>What they built over the past half-century is now, with gratitude, offered back to the land in which the <span class="pali" lang="pi">Dhamma</span> first arose. InsightIndia stands in this lineage and offers it, with humility, to a new generation of practitioners in India.</p></li>
       </ol>
     </section>
 
@@ -192,14 +213,49 @@
           <li>Suffering can be understood at its root.</li>
           <li>Liberation is possible in this very life.</li>
         </ul>
-        <blockquote><strong lang="pi">ehipassiko</strong><p>The Dhamma is “come and see.” It is not to be believed on authority, but to be tested in the laboratory of one’s own experience.</p></blockquote>
+        <blockquote><strong class="pali" lang="pi">ehipassiko</strong><p>The <span class="pali" lang="pi">Dhamma</span> is “come and see.” It is not to be believed on authority, but to be tested in the laboratory of one’s own experience.</p></blockquote>
       </div>
     </section>
+  <section class="join" id="join" hidden>
+    <div class="wrap">
+      <h2>Please join our mailing list to get updates</h2>
+      <form novalidate>
+        <label for="email">Your email address</label>
+        <div class="row">
+          <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <button type="submit">Join</button>
+        </div>
+        <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">We use your email only to send InsightIndia updates.</p>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
   </main>
 
   <footer>
     <p>InsightIndia · The Lotus of the Dhamma</p>
     <p>Coming Soon</p>
+    <p class="credit">❀ Mindfully designed and developed by <a href="https://www.sunsolv.in" target="_blank" rel="noopener">SunSolv Technologies</a></p>
   </footer>
+  <script src="list-config.js"></script>
+  <script>
+    (function () {
+      var api = window.LIST && window.LIST.api, box = document.getElementById("join");
+      if (!api) return;
+      box.hidden = false;
+      var form = box.querySelector("form"), status = form.querySelector(".status"), button = form.querySelector("button");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.email.value.trim() || !form.email.checkValidity()) { status.textContent = "Please enter a valid email address."; form.email.focus(); return; }
+        button.disabled = true; status.textContent = "Joining…";
+        fetch(api + "/subscribe", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: form.email.value, website: form.website.value }) })
+          .then(function (r) { if (!r.ok) throw r; form.reset(); status.textContent = "Thank you. You are on the list."; })
+          .catch(function () { status.textContent = "Something went wrong. Please try again in a moment."; })
+          .finally(function () { button.disabled = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
