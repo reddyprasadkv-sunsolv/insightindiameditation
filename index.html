@@ -127,6 +127,7 @@
     .join button:disabled { opacity: .6; cursor: wait; }
     .join .trap { position: absolute; left: -9999px; }
     .join .note { font-size: .9rem; margin-top: 1rem; }
+    .join .note a { color: var(--moss); text-underline-offset: .2em; overflow-wrap: anywhere; }
     .join .status { font-weight: 600; color: var(--moss); min-height: 1.85em; }
 
     @media (max-width: 46rem) { .beliefs li:nth-child(2) { translate: none; } .journey li { padding-left: 3rem; } }
@@ -226,7 +227,7 @@
           <button type="submit">Join</button>
         </div>
         <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="note">We use your email only to send InsightIndia updates.</p>
+        <p class="note">We use your email only to send InsightIndia updates.<br>To unsubscribe, email <a href="mailto:2meditatetogether@gmail.com?subject=Unsubscribe">2meditatetogether@gmail.com</a>.</p>
         <p class="status" role="status"></p>
       </form>
     </div>
