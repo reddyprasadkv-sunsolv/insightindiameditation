@@ -5,40 +5,84 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>InsightIndia mailing list (admin)</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body { font: 400 1rem/1.6 system-ui, sans-serif; color: #3a453f; background: #f7f4ea; margin: 0; padding: 2rem 1rem; }
-    main { max-width: 42rem; margin: 0 auto; }
-    h1 { color: #4d2f22; font: 400 2rem/1.2 Georgia, serif; }
-    form { display: grid; gap: .5rem; max-width: 22rem; }
-    input, button { font: inherit; padding: .6rem .8rem; border-radius: .4rem; border: 1px solid #86672c; }
-    button { background: #3f5d4c; color: #fff; border-color: #3f5d4c; cursor: pointer; }
-    button.plain { background: none; color: #3f5d4c; padding: .2rem .6rem; }
-    .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
-    .bar strong { margin-right: auto; }
-    table { width: 100%; border-collapse: collapse; background: #fff; }
-    th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid #e3ede3; overflow-wrap: anywhere; }
+    :root { --serif: "Cormorant Garamond", Georgia, serif; --sans: "Source Sans 3", system-ui, sans-serif; --ink: #3a453f; --bark: #4d2f22; --moss: #3f5d4c; --gold: #86672c; --line: rgba(166,132,68,.32); --rose: #8e2c52; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 400 1rem/1.6 var(--sans); color: var(--ink); min-height: 100vh; padding: clamp(1.5rem, 5vw, 3.5rem) 1rem;
+      background: radial-gradient(48rem 34rem at 0% 0%, #d6e9da, transparent 70%), radial-gradient(48rem 34rem at 100% 100%, #d5e6f0, transparent 70%), #f4f2e8; background-attachment: fixed; }
+    main { max-width: 50rem; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header svg { width: 4.5rem; fill: none; stroke: var(--gold); stroke-width: 1.2; }
+    h1 { font: 400 clamp(2.4rem, 7vw, 3.2rem)/1.1 var(--serif); color: var(--bark); }
+    .sub { font: italic 1.2rem var(--serif); color: var(--gold); }
+    .card { background: rgba(255,255,255,.82); border: 1px solid var(--line); border-radius: 1.25rem; box-shadow: 0 30px 50px -34px rgba(36,70,55,.55); padding: clamp(1.5rem, 5vw, 2.5rem); position: relative; }
+    .card::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(166,132,68,.16); border-radius: .95rem; pointer-events: none; }
+    form.card { display: grid; gap: .5rem; max-width: 26rem; margin: 0 auto; }
+    form.card > * { position: relative; }
+    label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--moss); font-weight: 600; margin-top: .6rem; }
+    input { font: inherit; color: var(--ink); width: 100%; padding: .75rem 1.1rem; border: 1px solid var(--line); border-radius: 99px; background: #fff; }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    button { font: 600 .78rem var(--sans); letter-spacing: .16em; text-transform: uppercase; padding: .75rem 1.5rem; border-radius: 99px; border: 1px solid var(--moss); background: var(--moss); color: #fff; cursor: pointer; transition: background .25s, color .25s; }
+    button:hover { background: #2f4a3b; }
+    form button { margin-top: 1.2rem; }
+    button.plain { background: none; color: var(--moss); border-color: var(--line); }
+    button.plain:hover { background: #e9f0e6; }
+    button.remove { background: none; border-color: transparent; color: var(--rose); padding: .35rem .8rem; }
+    button.remove:hover { background: #f8e9ee; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .stats .card { text-align: center; padding: 1.4rem 1rem; }
+    .stats b { display: block; font: 500 2.8rem/1.1 var(--serif); color: var(--bark); }
+    .stats span { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+    .panel { padding: 1.4rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; position: relative; }
+    .bar input { flex: 1 1 14rem; width: auto; }
+    table { width: 100%; border-collapse: collapse; position: relative; }
+    th { text-align: left; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+    td { padding: .7rem; border-bottom: 1px solid #e6ece2; overflow-wrap: anywhere; }
+    td:nth-child(2) { white-space: nowrap; color: #5f6d65; }
+    td:last-child { text-align: right; }
+    tbody tr:hover { background: #f3f7ef; }
+    #empty { text-align: center; font: italic 1.25rem var(--serif); padding: 2rem 0 1rem; }
     [hidden] { display: none !important; }
-    #message { color: #8e2c52; min-height: 1.6em; }
+    #message { color: var(--rose); text-align: center; min-height: 1.6em; margin-bottom: .6rem; font-weight: 600; }
+    footer { text-align: center; margin-top: 2rem; font: italic 1rem var(--serif); color: #5f6d65; }
+    footer a { color: var(--moss); }
+    @media (max-width: 34rem) { .panel { padding: 1rem .6rem; } th, td { padding: .6rem .35rem; font-size: .92rem; } th { font-size: .62rem; } button.remove { padding: .3rem .2rem; letter-spacing: .08em; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Mailing list</h1>
+    <header>
+      <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M32 4C24 14 24 28 32 38C40 28 40 14 32 4ZM32 38C22 38 12 30 11 16C22 17 29 26 32 38ZM32 38C42 38 52 30 53 16C42 17 35 26 32 38ZM32 38C20 42 8 38 3 29C13 26 25 29 32 38ZM32 38C44 42 56 38 61 29C51 26 39 29 32 38Z"/></svg>
+      <h1>InsightIndia</h1>
+      <p class="sub">Mailing list</p>
+    </header>
     <p id="message" role="status"></p>
-    <form id="login">
+    <form id="login" class="card">
       <label for="user">Email</label><input id="user" type="email" autocomplete="username" required>
       <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password" required>
       <button type="submit">Sign in</button>
     </form>
-    <form id="change" hidden>
-      <label for="fresh">Choose a new password (12 or more characters, with upper case, lower case and a number)</label>
+    <form id="change" class="card" hidden>
+      <label for="fresh">Choose a new password</label>
       <input id="fresh" type="password" autocomplete="new-password" minlength="12" required>
+      <small>12 or more characters, with upper case, lower case and a number.</small>
       <button type="submit">Save password</button>
     </form>
     <section id="list" hidden>
-      <div class="bar"><strong id="count"></strong><button id="download" type="button">Download CSV</button><button id="out" type="button" class="plain">Sign out</button></div>
-      <table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="stats">
+        <div class="card"><b id="count"></b><span>On the list</span></div>
+        <div class="card"><b id="recent"></b><span>Joined in 7 days</span></div>
+      </div>
+      <div class="card panel">
+        <div class="bar"><input id="search" type="search" placeholder="Search emails" aria-label="Search emails"><button id="download" type="button">Download CSV</button><button id="out" type="button" class="plain">Sign out</button></div>
+        <table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody></tbody></table>
+        <p id="empty" hidden></p>
+      </div>
     </section>
+    <footer>Mindfully designed and developed by <a href="https://www.sunsolv.in" target="_blank" rel="noopener">SunSolv Technologies</a></footer>
   </main>
   <script src="list-config.js"></script>
   <script>
@@ -58,19 +102,24 @@
           .then(function (r) { if (r.status === 401) { signOut(); throw new Error("Your session ended. Please sign in again."); }
                                if (!r.ok) throw new Error("Could not reach the list. Please try again."); return r.json(); });
       }
-      function signOut() { token = challenge = null; people = []; $("list").hidden = $("change").hidden = true; $("login").hidden = false; $("login").reset(); $("change").reset(); document.querySelector("tbody").textContent = ""; }
+      function signOut() { token = challenge = null; people = []; $("list").hidden = $("change").hidden = true; $("login").hidden = false; $("login").reset(); $("change").reset(); $("search").value = ""; document.querySelector("tbody").textContent = ""; }
       function show() {
         var rows = document.querySelector("tbody"); rows.textContent = "";
-        people.forEach(function (p) {
-          var tr = rows.insertRow(); tr.insertCell().textContent = p.email; tr.insertCell().textContent = new Date(p.joined).toLocaleDateString();
-          var b = document.createElement("button"); b.type = "button"; b.className = "plain"; b.textContent = "Remove";
+        var q = $("search").value.trim().toLowerCase(), found = people.filter(function (p) { return p.email.indexOf(q) >= 0; });
+        found.forEach(function (p) {
+          var tr = rows.insertRow(); tr.insertCell().textContent = p.email; tr.insertCell().textContent = new Date(p.joined).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+          var b = document.createElement("button"); b.type = "button"; b.className = "remove"; b.textContent = "Remove";
           b.onclick = function () {
             if (!confirm("Remove " + p.email + " from the list?")) return;
             api("DELETE", { email: p.email }).then(load).catch(function (e) { say(e.message); });
           };
           tr.insertCell().appendChild(b);
         });
-        $("count").textContent = people.length + (people.length === 1 ? " person" : " people");
+        var week = Date.now() - 7 * 864e5;
+        $("count").textContent = people.length;
+        $("recent").textContent = people.filter(function (p) { return Date.parse(p.joined) >= week; }).length;
+        $("empty").hidden = found.length > 0;
+        $("empty").textContent = people.length ? "No email matches your search." : "No one has joined yet.";
       }
       function load() { return api("GET").then(function (j) { people = j.subscribers; show(); say(""); }); }
       function enter(result) {
@@ -92,6 +141,7 @@
           ChallengeResponses: { USERNAME: challenge.name, NEW_PASSWORD: $("fresh").value } })
           .then(enter).catch(function (err) { say(err.message); });
       };
+      $("search").oninput = show;
       $("out").onclick = function () { signOut(); say(""); };
       $("download").onclick = function () {
         // a leading = + - @ would be run as a formula by spreadsheet programs
