@@ -45,6 +45,8 @@
     td:last-child { text-align: right; }
     tbody tr:hover { background: #f3f7ef; }
     #empty { text-align: center; font: italic 1.25rem var(--serif); padding: 2rem 0 1rem; }
+    #pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-top: 1rem; position: relative; font-size: .92rem; }
+    button:disabled { opacity: .4; cursor: default; background: none; }
     [hidden] { display: none !important; }
     #message { color: var(--rose); text-align: center; min-height: 1.6em; margin-bottom: .6rem; font-weight: 600; }
     footer { text-align: center; margin-top: 2rem; font: italic 1rem var(--serif); color: #5f6d65; }
@@ -80,6 +82,7 @@
         <div class="bar"><input id="search" type="search" placeholder="Search emails" aria-label="Search emails"><button id="download" type="button">Download CSV</button><button id="out" type="button" class="plain">Sign out</button></div>
         <table><thead><tr><th>Email</th><th>Joined</th><th></th></tr></thead><tbody></tbody></table>
         <p id="empty" hidden></p>
+        <nav id="pager" aria-label="Pages" hidden><button id="prev" type="button" class="plain">Previous</button><span id="where" role="status"></span><button id="next" type="button" class="plain">Next</button></nav>
       </div>
     </section>
     <footer>Mindfully designed and developed by <a href="https://www.sunsolv.in" target="_blank" rel="noopener">SunSolv Technologies</a></footer>
@@ -88,7 +91,7 @@
   <script>
     (function () {
       var c = window.LIST, $ = function (id) { return document.getElementById(id); };
-      var token = null, challenge = null, people = [];
+      var token = null, challenge = null, people = [], page = 0, SIZE = 25;
       function say(text) { $("message").textContent = text || ""; }
       function cognito(action, body) {
         return fetch(c.auth || "https://cognito-idp." + c.region + ".amazonaws.com/", { method: "POST",
@@ -102,11 +105,17 @@
           .then(function (r) { if (r.status === 401) { signOut(); throw new Error("Your session ended. Please sign in again."); }
                                if (!r.ok) throw new Error("Could not reach the list. Please try again."); return r.json(); });
       }
-      function signOut() { token = challenge = null; people = []; $("list").hidden = $("change").hidden = true; $("login").hidden = false; $("login").reset(); $("change").reset(); $("search").value = ""; document.querySelector("tbody").textContent = ""; }
+      function signOut() { token = challenge = null; people = []; $("list").hidden = $("change").hidden = true; $("login").hidden = false; $("login").reset(); $("change").reset(); $("search").value = ""; page = 0; document.querySelector("tbody").textContent = ""; }
       function show() {
         var rows = document.querySelector("tbody"); rows.textContent = "";
         var q = $("search").value.trim().toLowerCase(), found = people.filter(function (p) { return p.email.indexOf(q) >= 0; });
-        found.forEach(function (p) {
+        var pages = Math.max(1, Math.ceil(found.length / SIZE));
+        page = Math.min(Math.max(page, 0), pages - 1);
+        var from = page * SIZE, shown = found.slice(from, from + SIZE);
+        $("pager").hidden = found.length <= SIZE;
+        $("where").textContent = (from + 1) + "–" + (from + shown.length) + " of " + found.length;
+        $("prev").disabled = page === 0; $("next").disabled = page === pages - 1;
+        shown.forEach(function (p) {
           var tr = rows.insertRow(); tr.insertCell().textContent = p.email; tr.insertCell().textContent = new Date(p.joined).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
           var b = document.createElement("button"); b.type = "button"; b.className = "remove"; b.textContent = "Remove";
           b.onclick = function () {
@@ -141,7 +150,9 @@
           ChallengeResponses: { USERNAME: challenge.name, NEW_PASSWORD: $("fresh").value } })
           .then(enter).catch(function (err) { say(err.message); });
       };
-      $("search").oninput = show;
+      $("search").oninput = function () { page = 0; show(); };
+      $("prev").onclick = function () { page--; show(); };
+      $("next").onclick = function () { page++; show(); };
       $("out").onclick = function () { signOut(); say(""); };
       $("download").onclick = function () {
         // a leading = + - @ would be run as a formula by spreadsheet programs
