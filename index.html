@@ -47,10 +47,10 @@
     .hero::after { content: ""; position: absolute; inset: calc(1.25rem + 6px); border: 1px solid rgba(166,132,68,.18); pointer-events: none; }
     .mandala { position: absolute; z-index: -1; top: 50%; left: 50%; width: max(62rem, 110vmin); translate: -50% -50%; fill: none; stroke: var(--ochre); stroke-width: .6; opacity: .17; }
     .soon { border: 1px solid rgba(166,132,68,.42); border-radius: 99px; background: rgba(255,255,255,.6); font-size: .75rem; letter-spacing: .55em; padding: .5rem 1.4rem .5rem 1.95rem; text-transform: uppercase; color: var(--moss); }
-    .hero h1 { margin-top: 2rem; font-size: clamp(3.4rem, 13vw, 8rem); }
+    .hero h1 { margin-top: 1.25rem; font-size: clamp(3.4rem, 13vw, 8rem); }
     .tagline { font-size: clamp(1.5rem, 4vw, 2.2rem); font-style: italic; color: var(--ochre); }
-    .lead { max-width: 34rem; margin-top: 1.5rem; }
-    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: 2.5rem; padding-inline: 1.5rem; }
+    .lead { max-width: 34rem; margin-top: 1rem; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 2rem; margin-top: .75rem; padding-inline: 1.5rem; }
     nav a { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--moss); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .3s; }
     nav a:hover, nav a:focus-visible { border-color: var(--ochre); }
 
@@ -116,27 +116,26 @@
     .credit a:hover, .credit a:focus-visible { text-decoration-color: currentColor; }
 
     /* mailing list */
-    .join { background: var(--water); }
+    .join { width: 100%; max-width: 36rem; margin-top: 1.75rem; padding-inline: 1rem; }
     .join[hidden] { display: none; }
-    .join h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
-    .join form { max-width: 34rem; margin: 2rem auto 0; }
+    .join h2 { font-size: clamp(1.4rem, 3.2vw, 1.85rem); }
+    .join form { margin-top: .9rem; }
     .join label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .join .row { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .join input[type=email] { flex: 1 1 16rem; min-width: 0; font: inherit; color: var(--ink); padding: .65rem 1.3rem; border: 1px solid #86672c; border-radius: 99px; background: #fff; }
+    .join input[type=email] { text-align: center; flex: 1 1 16rem; min-width: 0; font: inherit; color: var(--ink); padding: .65rem 1.3rem; border: 1px solid #86672c; border-radius: 99px; background: #fff; }
     .join button { flex: 1 0 7rem; font: 600 1rem var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .65rem 1.8rem; border: 0; border-radius: 99px; background: var(--moss); color: #fff; cursor: pointer; }
     .join button:disabled { opacity: .6; cursor: wait; }
     .join .trap { position: absolute; left: -9999px; }
-    .join .note { font-size: .9rem; margin-top: 1rem; }
+    .join .note { font-size: .85rem; line-height: 1.6; margin-top: .7rem; }
     .join .note a { color: var(--moss); text-underline-offset: .2em; overflow-wrap: anywhere; }
     .join .status { font-weight: 600; color: var(--moss); min-height: 1.85em; }
 
     .beliefs { padding-bottom: 2.75rem; }
-    section.join { padding-block: 2.75rem 3rem; }
 
     @media (max-width: 46rem) { .beliefs li:nth-child(2) { translate: none; } .journey li { padding-left: 3rem; } }
     @media (prefers-reduced-motion: no-preference) {
-      .hero > p, .hero h1, .hero nav { animation: rise 1.4s ease-out both; }
-      .hero h1 { animation-delay: .2s; } .tagline { animation-delay: .4s; } .lead { animation-delay: .6s; } .hero nav { animation-delay: .8s; }
+      .hero > p, .hero h1, .hero nav, .hero .join { animation: rise 1.4s ease-out both; }
+      .hero h1 { animation-delay: .2s; } .tagline { animation-delay: .4s; } .lead { animation-delay: .6s; } .hero .join { animation-delay: .7s; } .hero nav { animation-delay: .8s; }
       .mandala { animation: turn 240s linear infinite; }
       @supports (animation-timeline: view()) {
         .mission > p, .cards li, .journey li, .beliefs li, blockquote { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
@@ -155,6 +154,19 @@
       <h1>InsightIndia</h1>
       <p class="tagline">The Lotus of the Dhamma</p>
       <p class="lead">A centre for insight meditation, rooted in India, the land where the Buddha walked, taught, and awakened.</p>
+      <div class="join" id="join" hidden>
+          <h2>Please join our mailing list to get updates</h2>
+          <form novalidate>
+            <label for="email">Your email address</label>
+            <div class="row">
+              <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+              <button type="submit">Join</button>
+            </div>
+            <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="note">We use your email only to send InsightIndia updates.<br>To unsubscribe, email <a href="mailto:2meditatetogether@gmail.com?subject=Unsubscribe">2meditatetogether@gmail.com</a>.</p>
+            <p class="status" role="status"></p>
+          </form>
+      </div>
       <nav aria-label="On this page"><a href="#mission">Mission</a><a href="#vision">Vision</a><a href="#homecoming">A Homecoming</a><a href="#beliefs">Guiding Beliefs</a></nav>
     </section>
   </header>
@@ -220,21 +232,6 @@
         <blockquote><strong class="pali" lang="pi">ehipassiko</strong><p>The <span class="pali" lang="pi">Dhamma</span> is “come and see.” It is not to be believed on authority, but to be tested in the laboratory of one’s own experience.</p></blockquote>
       </div>
     </section>
-  <section class="join" id="join" hidden>
-    <div class="wrap">
-      <h2>Please join our mailing list to get updates</h2>
-      <form novalidate>
-        <label for="email">Your email address</label>
-        <div class="row">
-          <input type="email" id="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
-          <button type="submit">Join</button>
-        </div>
-        <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="note">We use your email only to send InsightIndia updates.<br>To unsubscribe, email <a href="mailto:2meditatetogether@gmail.com?subject=Unsubscribe">2meditatetogether@gmail.com</a>.</p>
-        <p class="status" role="status"></p>
-      </form>
-    </div>
-  </section>
   </main>
 
   <footer>
